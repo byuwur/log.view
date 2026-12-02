@@ -74,12 +74,12 @@ await view.ready;
 
 ```jsx
 import React from "react";
-import LOGView from "@byuwur/log.view/react";
+import LOGview from "@byuwur/log.view/react";
 import "@byuwur/log.view/style.css";
 
 export default function App() {
   const value = "INFO Ready";
-  return <LOGView value={value} />;
+  return <LOGview value={value} />;
 }
 ```
 
@@ -93,14 +93,14 @@ export default function App() {
 ```typescript
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import LOGView from "@byuwur/log.view/angular";
+import LOGview from "@byuwur/log.view/angular";
 import "@byuwur/log.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [LOGView],
-  template: '<by-log-view [value]="value" />'
+  imports: [LOGview],
+  template: '<LOGview [value]="value" />'
 })
 class App {
   value = "INFO Ready";
@@ -118,14 +118,14 @@ bootstrapApplication(App).catch(console.error);
 
 ```vue
 <script setup>
-import LOGView from "@byuwur/log.view/vue";
+import LOGview from "@byuwur/log.view/vue";
 import "@byuwur/log.view/style.css";
 
 const value = "INFO Ready";
 </script>
 
 <template>
-  <LOGView :value="value" />
+  <LOGview :value="value" />
 </template>
 ```
 
@@ -138,13 +138,13 @@ const value = "INFO Ready";
 
 ```svelte
 <script>
-  import LOGView from "@byuwur/log.view/svelte";
+  import LOGview from "@byuwur/log.view/svelte";
   import "@byuwur/log.view/style.css";
 
   const value = "INFO Ready";
 </script>
 
-<LOGView {value} />
+<LOGview {value} />
 ```
 
 </details>
@@ -155,12 +155,12 @@ const value = "INFO Ready";
 `src/App.jsx`
 
 ```jsx
-import LOGView from "@byuwur/log.view/solid";
+import LOGview from "@byuwur/log.view/solid";
 import "@byuwur/log.view/style.css";
 
 export default function App() {
   const value = "INFO Ready";
-  return <LOGView value={value} />;
+  return <LOGview value={value} />;
 }
 ```
 
@@ -175,12 +175,12 @@ Use a Preact project with `@preact/preset-vite`, which aliases React to `preact/
 
 ```jsx
 import React from "react";
-import LOGView from "@byuwur/log.view/react";
+import LOGview from "@byuwur/log.view/react";
 import "@byuwur/log.view/style.css";
 
 export function App() {
   const value = "INFO Ready";
-  return <LOGView value={value} />;
+  return <LOGview value={value} />;
 }
 
 export default App;
@@ -197,12 +197,12 @@ export default App;
 "use client";
 
 import React from "react";
-import LOGView from "@byuwur/log.view/react";
+import LOGview from "@byuwur/log.view/react";
 import "@byuwur/log.view/style.css";
 
 export default function App() {
   const value = "INFO Ready";
-  return <LOGView value={value} />;
+  return <LOGview value={value} />;
 }
 ```
 
@@ -215,14 +215,14 @@ export default function App() {
 
 ```vue
 <script setup>
-import LOGView from "@byuwur/log.view/vue";
+import LOGview from "@byuwur/log.view/vue";
 import "@byuwur/log.view/style.css";
 
 const value = "INFO Ready";
 </script>
 
 <template>
-  <LOGView :value="value" />
+  <LOGview :value="value" />
 </template>
 ```
 
@@ -235,13 +235,13 @@ const value = "INFO Ready";
 
 ```svelte
 <script>
-  import LOGView from "@byuwur/log.view/svelte";
+  import LOGview from "@byuwur/log.view/svelte";
   import "@byuwur/log.view/style.css";
 
   const value = "INFO Ready";
 </script>
 
-<LOGView {value} />
+<LOGview {value} />
 ```
 
 </details>
@@ -253,15 +253,14 @@ const value = "INFO Ready";
 
 ```astro
 ---
+import { LOGview } from "@byuwur/log.view/element";
 import "@byuwur/log.view/style.css";
 ---
 
-<by-log-view></by-log-view>
+<LOGview value={"INFO Ready"} />
 <script>
   import { defineElement } from "@byuwur/log.view/element";
   defineElement();
-  const element = document.querySelector("by-log-view");
-  if (element) element.value = "INFO Ready";
 </script>
 ```
 
@@ -270,14 +269,16 @@ import "@byuwur/log.view/style.css";
 <details>
 <summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
 
+The native HTML tag is `<by-log-view>`. `defineElement()` registers it and returns its constructor.
+
 `src/main.js`
 
 ```javascript
 import { defineElement } from "@byuwur/log.view/element";
 import "@byuwur/log.view/style.css";
 
-defineElement();
-const element = document.createElement("by-log-view");
+const LOGview = defineElement();
+const element = new LOGview();
 element.value = "INFO Ready";
 document.body.append(element);
 ```
