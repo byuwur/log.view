@@ -422,6 +422,7 @@
           // Non-JSON logs remain ordinary text.
         }
       }
+      // Capture a leading timestamp without its brackets. Fractions and time zones are optional so the remaining text can be checked for a level.
       const timestamp = input.match(/^\[?(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?)\]?\s*/);
       const rest = timestamp ? input.slice(timestamp[0].length) : input;
       // Only leading metadata changes severity; words such as ERROR inside the message remain ordinary text.
