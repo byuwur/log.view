@@ -7,7 +7,7 @@
 
 /* byuwur was here */
 
-/* Monokai is the default. Classes select mode; named data-theme values select a palette.
+/* GitHub is the default. Classes select mode; named data-theme values select a palette.
    data-theme="light" / "dark" remain mode aliases and override mode classes. */
 
 /* ===== VIEWER ===== */
@@ -552,46 +552,6 @@
 .byLOGdocument[data-theme="light"] {
   color-scheme: light;
   --by-view-toggle-position: -100%;
-  --by-view-muted: #887;
-  --by-view-bg: #ffe;
-  --by-view-text: #222;
-  --by-view-border: #ddc;
-  --by-view-secondary: #665;
-  --by-view-accent: #078;
-  --by-view-alt: #eed;
-  --by-view-string: #670;
-  --by-view-literal: #74b;
-  --by-view-error: #c26;
-  --by-log-warn: #970;
-  --by-log-error: #c26;
-  --by-log-info: #078;
-  --by-log-debug: #665;
-}
-
-/* ===== DARK ===== */
-.byLOGdocument.dark:not([data-theme="light"]),
-.byLOGdocument[data-theme="dark"] {
-  color-scheme: dark;
-  --by-view-toggle-position: 0%;
-  --by-view-muted: #776;
-  --by-view-bg: #222;
-  --by-view-text: #ffe;
-  --by-view-border: #444;
-  --by-view-secondary: #aa8;
-  --by-view-accent: #6de;
-  --by-view-alt: #333;
-  --by-view-string: #ed7;
-  --by-view-literal: #a8f;
-  --by-view-error: #f27;
-  --by-log-warn: #ed7;
-  --by-log-error: #f27;
-  --by-log-info: #6de;
-  --by-log-debug: #aa8;
-}
-
-/* ===== GITHUB ===== */
-/* Light */
-.byLOGdocument[data-theme="github"]:not(.dark) {
   --by-view-muted: #566;
   --by-view-bg: #fff;
   --by-view-text: #222;
@@ -607,8 +567,12 @@
   --by-log-info: #16d;
   --by-log-debug: #566;
 }
-/* Dark */
-.byLOGdocument.dark[data-theme="github"] {
+
+/* ===== DARK ===== */
+.byLOGdocument.dark:not([data-theme="light"]),
+.byLOGdocument[data-theme="dark"] {
+  color-scheme: dark;
+  --by-view-toggle-position: 0%;
   --by-view-muted: #999;
   --by-view-bg: #111;
   --by-view-text: #eef;
@@ -623,6 +587,42 @@
   --by-log-error: #f77;
   --by-log-info: #5af;
   --by-log-debug: #999;
+}
+
+/* ===== MONOKAI ===== */
+/* Light */
+.byLOGdocument[data-theme="monokai"]:not(.dark) {
+  --by-view-muted: #887;
+  --by-view-bg: #ffe;
+  --by-view-text: #222;
+  --by-view-border: #ddc;
+  --by-view-secondary: #665;
+  --by-view-accent: #078;
+  --by-view-alt: #eed;
+  --by-view-string: #670;
+  --by-view-literal: #74b;
+  --by-view-error: #c26;
+  --by-log-warn: #970;
+  --by-log-error: #c26;
+  --by-log-info: #078;
+  --by-log-debug: #665;
+}
+/* Dark */
+.byLOGdocument.dark[data-theme="monokai"] {
+  --by-view-muted: #776;
+  --by-view-bg: #222;
+  --by-view-text: #ffe;
+  --by-view-border: #444;
+  --by-view-secondary: #aa8;
+  --by-view-accent: #6de;
+  --by-view-alt: #333;
+  --by-view-string: #ed7;
+  --by-view-literal: #a8f;
+  --by-view-error: #f27;
+  --by-log-warn: #ed7;
+  --by-log-error: #f27;
+  --by-log-info: #6de;
+  --by-log-debug: #aa8;
 }
 
 /* ===== SOLARIZED ===== */

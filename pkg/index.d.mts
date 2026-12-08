@@ -10,8 +10,8 @@ export interface URLSource {
 }
 
 export type Palette =
-  | "monokai"
   | "github"
+  | "monokai"
   | "solarized"
   | "high-contrast"
   | "dracula"
@@ -108,7 +108,7 @@ export interface Options {
   loadMore?: boolean;
   /** @default Container */
   theme?: "light" | "dark" | null;
-  /** @default Container */
+  /** @default Container or GitHub */
   palette?: Palette | null;
   /** @default Container */
   fontSize?: number | string | null;
