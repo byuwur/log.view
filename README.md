@@ -1,5 +1,12 @@
 # LOG.view
 
+<!--
+  File: README.md
+  Desc: Introduces LOG.view and documents its usage and setup.
+  Deps: None.
+  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+-->
+
 Browse plain-text or structured logs with severity colors, search, timestamps, and expandable details. Append new entries as they arrive.
 
 ![LOG.view preview](prev.jpg)

@@ -1,3 +1,10 @@
+/*
+ * File: pkg/index.mjs
+ * Desc: Exports the package entry points for ES module consumers.
+ * Deps: ../log.js.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 if (typeof window !== "undefined") await import("../log.js");
 
 export const byLOGviewer =
