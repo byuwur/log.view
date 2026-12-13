@@ -1,7 +1,20 @@
 {
   "name": "@byuwur/log.view",
   "version": "2.7.0",
-  "description": "Easily integrable LOG Viewer component.",
+  "description": "Append structured logs, search messages and filter by level.",
+  "keywords": [
+    "log-viewer",
+    "structured-logs",
+    "json-logs",
+    "log-stream",
+    "log-filter",
+    "javascript",
+    "web-components",
+    "withastro",
+    "ui"
+  ],
+  "homepage": "https://log.byuwur.co/",
+  "bugs": "https://github.com/byuwur/log.view/issues",
   "license": "MIT",
   "author": "Andres Trujillo [Mateus] byUwUr",
   "repository": "git+https://github.com/byuwur/log.view.git",

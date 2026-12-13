@@ -7,7 +7,9 @@
   Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
 -->
 
-Browse plain-text or structured logs with severity colors, search, timestamps, and expandable details. Append new entries as they arrive.
+Append structured logs, search messages and filter by level.
+
+[Live playground](https://log.byuwur.co/) · [HTML quick start](#quick-start) · [npm and frameworks](#npm-and-frameworks)
 
 ![LOG.view preview](prev.jpg)
 
