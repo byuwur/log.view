@@ -24,10 +24,11 @@ test("LOG library", { timeout: 30000 }, async (t) => {
   // Load authored files directly; CDN availability is not part of this contract.
   await page.route("**/*", (route) => route.abort());
   // ===== BROWSER FIXTURE =====
-  await page.setContent(
-    /* HTML */ `<!doctype html><meta charset="UTF-8" />
-      <div id="viewer"></div>`
-  );
+  await page.setContent(/* HTML */ `
+    <!doctype html>
+    <meta charset="UTF-8" />
+    <div id="viewer"></div>
+  `);
   await page.addStyleTag({ path: path.join(__dirname, "../log.css") });
   await page.addScriptTag({ path: path.join(__dirname, "../log.js") });
   await page.evaluate(() => {
