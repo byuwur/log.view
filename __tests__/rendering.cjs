@@ -73,7 +73,7 @@ test("LOG library", { timeout: 30000 }, async (t) => {
 
   await t.test("rejects invalid input and keeps log markup inert", async () => {
     assert.equal(await page.evaluate(() => byLOGviewer(root, 42).ready), false);
-    await page.evaluate(() => byLOGviewer(root, /* HTML */ `<img src="x" onerror="window.injected=1" />`).ready);
+    await page.evaluate(() => byLOGviewer(root, '<img src="x" onerror="window.injected=1" />').ready);
     assert.equal(await page.locator("#viewer img").count(), 0);
     assert.match(await page.locator(".byLOGmessage").textContent(), /<img/);
     assert.equal(await page.evaluate(() => window.injected), undefined);
