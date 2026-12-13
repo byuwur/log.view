@@ -127,5 +127,18 @@ test("LOG library", { timeout: 30000 }, async (t) => {
     assert.equal(await page.locator(".byVIEWcopy").isDisabled(), true);
   });
 
+  await t.test("append preserves the focused detail disclosure", async () => {
+    const state = await page.evaluate(async () => {
+      const viewer = byLOGviewer(root, [{ message: "first", status: 502 }], { details: true });
+      await viewer.ready;
+      const summary = root.querySelector("summary");
+      summary.click();
+      summary.focus();
+      await viewer.append({ message: "second" });
+      return [document.activeElement === root.querySelector("summary"), root.querySelector("details").open];
+    });
+    assert.deepEqual(state, [true, true]);
+  });
+
   assert.deepEqual(errors, [], "No uncaught browser errors");
 });

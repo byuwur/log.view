@@ -625,10 +625,14 @@
       if (!state.active) return;
       const { loadMore = true, details: showDetails = true } = options;
       const fragment = document.createDocumentFragment();
+      const focus = list.contains(document.activeElement) ? document.activeElement : null;
+      const focusedEntry = focus?.closest("article")?.dataset.entry;
+      let restoreFocus;
       const openDetails = new Set(Array.from(list.querySelectorAll("details[open]"), (details) => details.dataset.entry));
       const selected = !loadMore ? filtered : follow.checked ? filtered.slice(-shown) : filtered.slice(0, shown);
       for (const entry of selected) {
         const article = node("article", `byLOGentry byLOG${entry.level}`);
+        article.dataset.entry = String(entry.index);
         const heading = node("div", "byLOGheading");
         if (entry.timestamp !== "") heading.appendChild(node("span", "byLOGtime", entry.timestamp));
         heading.appendChild(node("strong", "byLOGlevel", entry.level));
@@ -641,9 +645,11 @@
           details.append(node("summary", "", "Details"), node("pre", "byLOGdetails", entry.details));
           article.appendChild(details);
         }
+        if (article.dataset.entry === focusedEntry) restoreFocus = article.querySelector(focus.localName);
         fragment.appendChild(article);
       }
       list.replaceChildren(fragment);
+      restoreFocus?.focus({ preventScroll: true });
       more.hidden = !loadMore || shown >= filtered.length;
       state.syncStatus = () => {
         const { statusBar = true } = options;
