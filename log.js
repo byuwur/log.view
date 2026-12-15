@@ -441,7 +441,8 @@
       const timestamp = input.match(/^\[?(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?)\]?\s*/);
       const rest = timestamp ? input.slice(timestamp[0].length) : input;
       // Only leading metadata changes severity; words such as ERROR inside the message remain ordinary text.
-      const severity = rest.match(/^\s*\[?(TRACE|DEBUG|INFO|WARN(?:ING)?|ERROR|FATAL|CRITICAL)\]?(?=\s|:|$)[:\s]*/i);
+      const prefix = rest.match(/^\s*\[?([a-z]+)\]?(?=\s|:|$)[:\s]*/i);
+      const severity = prefix && normalizeLevel(prefix[1]) !== "UNKNOWN" ? prefix : null;
       return {
         level: severity?.[1],
         timestamp: timestamp?.[1] ?? "",
