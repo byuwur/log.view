@@ -13,7 +13,7 @@
   if (global.byLOGviewer?.initialized) return;
 
   // ===== METADATA =====
-  byLOGviewer.VERSION = "2.8"; // 2026-12-11
+  byLOGviewer.VERSION = "2.9"; // 2026-12-22
   // Mirrored helpers are checked by code.view/.github/scripts/check-family.mjs.
   const COMPONENT_NAME = "LOG.view";
   const THEME_FILE = "log";
