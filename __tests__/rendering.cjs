@@ -54,6 +54,19 @@ test("LOG library", { timeout: 30000 }, async (t) => {
     assert.deepEqual(result, { layout: "stacked", level: "WARN", message: "slow", entries: ["second", "third"] });
   });
 
+  await t.test("queued batches keep the parser selected at append time", async () => {
+    const messages = await page.evaluate(async () => {
+      const logs = byLOGviewer(root, [], { parser: (text) => ({ message: "first " + text }) });
+      await logs.ready;
+      const batch = logs.append(["a", "b"]);
+      logs.setOptions({ parser: (text) => ({ message: "next " + text }) });
+      await batch;
+      await logs.append("c");
+      return [...root.querySelectorAll(".byLOGmessage")].map((node) => node.textContent);
+    });
+    assert.deepEqual(messages, ["first a", "first b", "next c"]);
+  });
+
   await t.test("messages and details keep the log palette under host pre styles", async (t) => {
     const reset = await page.addStyleTag({ content: "pre { color: #111; padding: 1rem; overflow: auto }" });
     t.after(() => reset.evaluate((node) => node.remove()));

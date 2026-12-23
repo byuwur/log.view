@@ -747,6 +747,7 @@
     let queue = Promise.resolve(true);
     // Queue one atomic batch. Parsing must finish before retained entries and parser indices advance.
     const append = (batch, url) => {
+      const parser = options.parser ?? defaultParse;
       queue = queue.then(async () => {
         if (!state.active) return false;
         try {
@@ -758,7 +759,7 @@
           const source = logInputs(batch),
             parsed = [];
           for (let i = 0; i < source.length; i++) {
-            const value = (options.parser || defaultParse)(source[i], nextIndex + i);
+            const value = parser(source[i], nextIndex + i);
             // A parser may discard an entry with null, while its input position still counts toward later parser indices.
             if (value !== null) {
               if (!value || typeof value !== "object" || typeof value.then === "function") throw new TypeError("parser must return a record or null synchronously.");
