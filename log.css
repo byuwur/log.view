@@ -140,6 +140,9 @@
 }
 .byLOGdocument :is(.byLOGmessage, .byLOGdetails) {
   margin: 0.375em 0;
+  padding: 0;
+  color: inherit;
+  overflow: visible;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font: 1em/var(--by-view-line-height, 1.5) var(--by-view-content-font, ui-monospace, monospace);

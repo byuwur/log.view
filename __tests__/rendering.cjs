@@ -54,6 +54,20 @@ test("LOG library", { timeout: 30000 }, async (t) => {
     assert.deepEqual(result, { layout: "stacked", level: "WARN", message: "slow", entries: ["second", "third"] });
   });
 
+  await t.test("messages and details keep the log palette under host pre styles", async (t) => {
+    const reset = await page.addStyleTag({ content: "pre { color: #111; padding: 1rem; overflow: auto }" });
+    t.after(() => reset.evaluate((node) => node.remove()));
+    await page.evaluate(() => byLOGviewer(root, [{ message: "line", extra: 1 }], { theme: "dark", animations: false }).ready);
+    const ink = await page.locator("#viewer").evaluate((node) => getComputedStyle(node).color);
+    for (const selector of [".byLOGmessage", ".byLOGdetails"]) {
+      const styles = await page.locator(selector).evaluate((node) => {
+        const style = getComputedStyle(node);
+        return [style.color, style.paddingTop, style.overflow];
+      });
+      assert.deepEqual(styles, [ink, "0px", "visible"]);
+    }
+  });
+
   await t.test("live appends retain disclosures only for their own entries", async () => {
     const result = await page.evaluate(async () => {
       const logs = byLOGviewer(
