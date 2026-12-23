@@ -641,6 +641,7 @@
     panel.append(status, list);
     state.content.replaceChildren(actions, panel, more);
     // ===== RENDERING =====
+    /** Refresh the visible entries while keeping expanded details and keyboard focus. */
     const render = () => {
       if (!state.active) return;
       const { loadMore = true, details: showDetails = true } = options;
@@ -649,7 +650,8 @@
       const focusedEntry = focus?.closest("article")?.dataset.entry;
       let restoreFocus;
       const openDetails = new Set(Array.from(list.querySelectorAll("details[open]"), (details) => details.dataset.entry));
-      const selected = !loadMore ? filtered : follow.checked ? filtered.slice(-shown) : filtered.slice(0, shown);
+      let selected = filtered;
+      if (loadMore) selected = follow.checked ? filtered.slice(-shown) : filtered.slice(0, shown);
       for (const entry of selected) {
         const article = node("article", `byLOGentry byLOG${entry.level}`);
         article.dataset.entry = String(entry.index);
@@ -732,7 +734,8 @@
               if (!value || typeof value !== "object" || typeof value.then === "function") throw new TypeError("parser must return a record or null synchronously.");
               const raw = typeof source[i] === "string" ? source[i] : stringify(source[i]);
               const message = typeof value.message === "string" ? value.message : stringify(value.message ?? "");
-              const details = value.details === undefined ? undefined : typeof value.details === "string" ? value.details : stringify(value.details);
+              let details = value.details;
+              if (details !== undefined && typeof details !== "string") details = stringify(details);
               const timestamp = String(value.timestamp ?? "");
               const level = normalizeLevel(value.level);
               parsed.push({
